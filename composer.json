@@ -1,0 +1,98 @@
+{
+    "name": "ernestdefoe/social-groups",
+    "description": "Social groups for Flarum 2 — members can create, join, and manage groups.",
+    "type": "flarum-extension",
+    "keywords": [
+        "flarum",
+        "social",
+        "groups",
+        "community"
+    ],
+    "homepage": "https://github.com/ernestdefoe/social-groups",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Ernestdefoe",
+            "email": "ernestdefoe@gmail.com"
+        }
+    ],
+    "support": {
+        "forum": "https://discuss.flarum.org/d/39519-social-groups"
+    },
+    "require": {
+        "php": "^8.3",
+        "ext-curl": "*",
+        "flarum/core": "^2.0"
+    },
+    "conflict": {
+        "ernestdefoe/kiosk": "<1.5.2"
+    },
+    "suggest": {
+        "fof/upload": "^2.0 — required for file/image attachments in group posts (the attach button in the post composer calls /api/fof/upload)",
+        "ernestdefoe/kiosk": "Sell membership of paid groups",
+        "fof/seo": "Group pages describe themselves through its Open Graph, schema.org and breadcrumb tags",
+        "ernestdefoe/seo": "Group pages describe themselves through its Open Graph and schema.org tags",
+        "ernestdefoe/estuary": "Blog articles appear in Estuary's feed",
+        "fof/sitemap": "Public blogs and their articles are listed in the sitemap"
+    },
+    "autoload": {
+        "psr-4": {
+            "ErnestDefoe\\SocialGroups\\": "src/"
+        },
+        "files": [
+            "compat.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ErnestDefoe\\SocialGroups\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "flarum-extension": {
+            "title": "Social Groups",
+            "category": "feature",
+            "icon": {
+                "name": "fa-solid fa-users",
+                "backgroundColor": "#4A90E2",
+                "color": "#fff"
+            },
+            "optional-dependencies": [
+                "fof/upload",
+                "ernestdefoe/kiosk",
+                "flarum/markdown",
+                "flarum/bbcode",
+                "fof/seo",
+                "ernestdefoe/seo",
+                "ernestdefoe/estuary",
+                "fof/sitemap"
+            ]
+        }
+    },
+    "require-dev": {
+        "ernestdefoe/seo": "^2.0",
+        "flarum/phpstan": "^2.0",
+        "flarum/testing": "^2.0",
+        "fof/seo": "^4.0@beta",
+        "fof/sitemap": "^3.2"
+    },
+    "scripts": {
+        "test": [
+            "@test:integration"
+        ],
+        "test:integration": "phpunit -c tests/phpunit.integration.xml",
+        "test:setup": "@php tests/integration/setup.php",
+        "analyse:phpstan": "phpstan analyse"
+    },
+    "scripts-descriptions": {
+        "test": "Runs all tests.",
+        "test:integration": "Runs all integration tests.",
+        "test:setup": "Sets up a database for use with integration tests. Execute this only once.",
+        "analyse:phpstan": "Run static analysis"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "beta",
+    "prefer-stable": true
+}
